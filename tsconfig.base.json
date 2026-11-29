@@ -31,6 +31,8 @@
     "declarationMap": true,
     "importHelpers": true,
     "newLine": "lf",
+    // TypeScript 6 and later no longer load every @types package automatically
+    "types": ["bun", "node"],
     "outDir": "dist"
   },
   "include": ["packages/**/*"]

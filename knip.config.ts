@@ -2,10 +2,13 @@ import type { KnipConfig } from "knip";
 
 const config: KnipConfig = {
   // Let knip auto-detect entry points from package.json
-  ignoreDependencies: ["tslib", "@commitlint/cli"], // tslib is a runtime dependency, @commitlint/cli is used in CI only
-  ignoreBinaries: ["node-size", "act", "publish"], // node-size: used in npm scripts, act: used for local testing, publish: bun publish command
+  ignoreDependencies: ["tslib"], // tslib is a runtime dependency
+  ignoreBinaries: ["node-size", "act"], // node-size: used in npm scripts, act: used for local testing
   ignoreExportsUsedInFile: false,
-  ignore: [".elsikora/git-branch-lint.config.ts"], // git-branch-lint configuration file
+  ignore: [
+    ".elsikora/git-branch-lint.config.mjs", // git-branch-lint configuration file
+    "packages/action/dist/**", // bundled GitHub Action output (knip 6 started to scan it)
+  ],
 
   // IMPORTANT: Keep this as true to detect real unused exports
   // DO NOT set to false - it would hide real issues

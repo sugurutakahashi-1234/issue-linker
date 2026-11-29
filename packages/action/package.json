@@ -19,7 +19,6 @@
     "fix": "biome check --write --unsafe .",
     "check": "biome check .",
     "📚": "========== Documentation ==========",
-    "docs:deps-graph": "tsg --tsconfig ../../tsconfig.typescript-graph.json --LR --abstraction packages/cli --abstraction packages/core --md ../../docs/reports/dependencies/action.md",
     "🚀": "========== CI & Clean ==========",
     "ci": "bun run fix && bun run check && bun run build && bun run typecheck && bun run test:quiet",
     "clean": "rm -rf dist *.tsbuildinfo"
@@ -31,9 +30,8 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.2.0",
+    "@biomejs/biome": "^2.6.8",
     "@vercel/ncc": "^0.45.0",
-    "@ysk8hori/typescript-graph": "^0.26.4",
-    "typescript": "^5.9.2"
+    "typescript": "^7.0.2"
   }
 }
