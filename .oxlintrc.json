@@ -1,0 +1,34 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  // Build outputs, caches and local settings are not linted (same set Biome excluded)
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/lib/**",
+    "**/.cache/**",
+    "**/coverage/**",
+    "**/sandbox/**",
+    "**/node_modules/**",
+    ".claude/settings.local.json"
+  ],
+  "rules": {
+    // Kept from Biome's recommended set (suspicious/noExplicitAny)
+    "typescript/no-explicit-any": "error"
+  },
+  "overrides": [
+    {
+      // Tests may use `any` and non-null assertions for fixtures and mocks (as under Biome)
+      "files": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/tests/**/*.ts",
+        "**/tests/**/*.tsx",
+        "**/__tests__/**"
+      ],
+      "rules": {
+        "typescript/no-explicit-any": "off",
+        "typescript/no-non-null-assertion": "off"
+      }
+    }
+  ]
+}

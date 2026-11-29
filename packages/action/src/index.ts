@@ -110,7 +110,7 @@ async function run() {
     }
 
     if (validatePrTitle) {
-      // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
+      // TypeScript requires bracket notation for index signatures
       const prTitle = context.payload.pull_request?.["title"];
       if (prTitle) {
         const messageArgs = createCheckMessageArgs(
@@ -132,7 +132,7 @@ async function run() {
     }
 
     if (validatePrBody) {
-      // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
+      // TypeScript requires bracket notation for index signatures
       const prBody = context.payload.pull_request?.["body"];
       if (prBody) {
         const messageArgs = createCheckMessageArgs(
@@ -154,7 +154,7 @@ async function run() {
     }
 
     if (validateCommits) {
-      // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
+      // TypeScript requires bracket notation for index signatures
       const prNumber = context.payload.pull_request?.["number"];
 
       if (!prNumber) {

@@ -15,15 +15,15 @@ export function extractBranchNameFromContext(
   const { eventName, payload, ref } = context;
 
   // For create event (branch creation)
-  // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
+  // TypeScript requires bracket notation for index signatures
   if (eventName === "create" && payload["ref_type"] === "branch") {
-    // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
+    // TypeScript requires bracket notation for index signatures
     return payload["ref"];
   }
 
   // For pull request events
   if (payload.pull_request) {
-    // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
+    // TypeScript requires bracket notation for index signatures
     return payload.pull_request["head"]?.ref;
   }
 
@@ -43,7 +43,7 @@ export function extractBranchNameFromContext(
 export function isCreateBranchEvent(context: Context): boolean {
   return (
     context.eventName === "create" &&
-    // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
+    // TypeScript requires bracket notation for index signatures
     context.payload["ref_type"] === "branch"
   );
 }
