@@ -16,8 +16,8 @@
     "test": "echo '⚠️  No tests for action package (GitHub Actions environment required)'",
     "test:quiet": "echo '⚠️  No tests for action package' > /dev/null 2>&1 && echo '✅ Tests passed' || (echo '❌ Tests failed' && exit 1)",
     "🎨": "========== Code Quality ==========",
-    "fix": "biome check --write --unsafe .",
-    "check": "biome check .",
+    "fix": "oxlint --fix . && oxfmt --write .",
+    "check": "oxlint --deny-warnings . && oxfmt --check .",
     "📚": "========== Documentation ==========",
     "🚀": "========== CI & Clean ==========",
     "ci": "bun run fix && bun run check && bun run build && bun run typecheck && bun run test:quiet",
@@ -30,8 +30,9 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
     "@vercel/ncc": "^0.45.0",
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.94.0",
     "typescript": "^7.0.2"
   }
 }

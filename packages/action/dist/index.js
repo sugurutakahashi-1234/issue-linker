@@ -62951,23 +62951,23 @@ async function getPullRequestCommits(args) {
  * @returns Branch name if found, undefined otherwise
  */
 function extractBranchNameFromContext(context) {
-  const { eventName, payload, ref } = context;
-  // For create event (branch creation)
-  // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
-  if (eventName === "create" && payload["ref_type"] === "branch") {
-    // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
-    return payload["ref"];
-  }
-  // For pull request events
-  if (payload.pull_request) {
-    // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
-    return payload.pull_request["head"]?.ref;
-  }
-  // For push events
-  if (eventName === "push" && ref) {
-    return ref.replace("refs/heads/", "");
-  }
-  return undefined;
+    const { eventName, payload, ref } = context;
+    // For create event (branch creation)
+    // TypeScript requires bracket notation for index signatures
+    if (eventName === "create" && payload["ref_type"] === "branch") {
+        // TypeScript requires bracket notation for index signatures
+        return payload["ref"];
+    }
+    // For pull request events
+    if (payload.pull_request) {
+        // TypeScript requires bracket notation for index signatures
+        return payload.pull_request["head"]?.ref;
+    }
+    // For push events
+    if (eventName === "push" && ref) {
+        return ref.replace("refs/heads/", "");
+    }
+    return undefined;
 }
 /**
  * Check if the event is a branch creation event
@@ -62975,14 +62975,11 @@ function extractBranchNameFromContext(context) {
  * @returns true if this is a branch creation event
  */
 function isCreateBranchEvent(context) {
-  return (
-    context.eventName === "create" &&
-    // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
-    context.payload["ref_type"] === "branch"
-  );
+    return (context.eventName === "create" &&
+        // TypeScript requires bracket notation for index signatures
+        context.payload["ref_type"] === "branch");
 }
 //# sourceMappingURL=github-actions-helpers.js.map
-
 ;// CONCATENATED MODULE: ./.cache/action/validation-helpers.js
 
 
@@ -63030,269 +63027,214 @@ function createCheckMessageArgs(
 
 
 
-
 async function run() {
-  const results = [];
-  try {
-    const context = github_context;
-    // Get common options
-    const issueStatus = getInput("issue-status") || undefined;
-    const repo =
-      getInput("repo") || `${context.repo.owner}/${context.repo.repo}`;
-    const githubToken = getInput("github-token") || undefined;
-    const hostname = getInput("hostname") || undefined;
-    // Simple mode inputs
-    const validateBranch = getInput("validate-branch") === "true";
-    const validatePrTitle = getInput("validate-pr-title") === "true";
-    const validatePrBody = getInput("validate-pr-body") === "true";
-    const validateCommits = getInput("validate-commits") === "true";
-    const commentOnIssuesWhenBranchPushed =
-      getInput("comment-on-issues-when-branch-pushed") === "true";
-    // Custom mode inputs
-    const text = getInput("text");
-    const checkMode = getInput("check-mode") || undefined;
-    const extract = getInput("extract") || undefined;
-    const exclude = getInput("exclude") || undefined;
-    // Simple mode validations
-    if (validateBranch) {
-      // Get branch name using helper function
-      const branchName = extractBranchNameFromContext(context);
-      if (branchName) {
-        const messageArgs = createCheckMessageArgs(
-          branchName,
-          "branch",
-          issueStatus,
-          repo,
-          "validate-branch",
-          githubToken,
-          hostname,
-          extract,
-          exclude,
-        );
-        const result = await checkMessage(messageArgs);
-        results.push(result);
-        // Comment on issues when branch is pushed (create event)
-        if (
-          commentOnIssuesWhenBranchPushed &&
-          isCreateBranchEvent(context) &&
-          result.success &&
-          result.issues?.valid &&
-          result.issues.valid.length > 0
-        ) {
-          // Use new use case for batch commenting
-          const commentResult = await commentOnBranchIssues({
-            repo,
-            issueNumbers: result.issues.valid,
-            branchName,
-            ...(githubToken && { githubToken }),
-            ...(hostname && { hostname }),
-          });
-          // Log results in compact format
-          const commented = commentResult.results.filter(
-            (r) => r.success && !r.skipped,
-          );
-          const skipped = commentResult.results.filter(
-            (r) => r.success && r.skipped,
-          );
-          const failed = commentResult.results.filter((r) => !r.success);
-          if (commented.length > 0) {
-            info(
-              `Commented on: #${commented.map((r) => r.issueNumber).join(", #")}`,
-            );
-          }
-          if (skipped.length > 0) {
-            core_debug(
-              `Already commented on: #${skipped.map((r) => r.issueNumber).join(", #")}`,
-            );
-          }
-          if (failed.length > 0) {
-            warning(
-              `Failed to comment on: #${failed.map((r) => r.issueNumber).join(", #")}`,
-            );
-          }
+    const results = [];
+    try {
+        const context = github_context;
+        // Get common options
+        const issueStatus = getInput("issue-status") || undefined;
+        const repo = getInput("repo") || `${context.repo.owner}/${context.repo.repo}`;
+        const githubToken = getInput("github-token") || undefined;
+        const hostname = getInput("hostname") || undefined;
+        // Simple mode inputs
+        const validateBranch = getInput("validate-branch") === "true";
+        const validatePrTitle = getInput("validate-pr-title") === "true";
+        const validatePrBody = getInput("validate-pr-body") === "true";
+        const validateCommits = getInput("validate-commits") === "true";
+        const commentOnIssuesWhenBranchPushed = getInput("comment-on-issues-when-branch-pushed") === "true";
+        // Custom mode inputs
+        const text = getInput("text");
+        const checkMode = getInput("check-mode") || undefined;
+        const extract = getInput("extract") || undefined;
+        const exclude = getInput("exclude") || undefined;
+        // Simple mode validations
+        if (validateBranch) {
+            // Get branch name using helper function
+            const branchName = extractBranchNameFromContext(context);
+            if (branchName) {
+                const messageArgs = createCheckMessageArgs(branchName, "branch", issueStatus, repo, "validate-branch", githubToken, hostname, extract, exclude);
+                const result = await checkMessage(messageArgs);
+                results.push(result);
+                // Comment on issues when branch is pushed (create event)
+                if (commentOnIssuesWhenBranchPushed &&
+                    isCreateBranchEvent(context) &&
+                    result.success &&
+                    result.issues?.valid &&
+                    result.issues.valid.length > 0) {
+                    // Use new use case for batch commenting
+                    const commentResult = await commentOnBranchIssues({
+                        repo,
+                        issueNumbers: result.issues.valid,
+                        branchName,
+                        ...(githubToken && { githubToken }),
+                        ...(hostname && { hostname }),
+                    });
+                    // Log results in compact format
+                    const commented = commentResult.results.filter((r) => r.success && !r.skipped);
+                    const skipped = commentResult.results.filter((r) => r.success && r.skipped);
+                    const failed = commentResult.results.filter((r) => !r.success);
+                    if (commented.length > 0) {
+                        info(`Commented on: #${commented.map((r) => r.issueNumber).join(", #")}`);
+                    }
+                    if (skipped.length > 0) {
+                        core_debug(`Already commented on: #${skipped.map((r) => r.issueNumber).join(", #")}`);
+                    }
+                    if (failed.length > 0) {
+                        warning(`Failed to comment on: #${failed.map((r) => r.issueNumber).join(", #")}`);
+                    }
+                }
+            }
+            else {
+                warning("Branch name not found in context");
+            }
         }
-      } else {
-        warning("Branch name not found in context");
-      }
-    }
-    if (validatePrTitle) {
-      // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
-      const prTitle = context.payload.pull_request?.["title"];
-      if (prTitle) {
-        const messageArgs = createCheckMessageArgs(
-          prTitle,
-          "default",
-          issueStatus,
-          repo,
-          "validate-pr-title",
-          githubToken,
-          hostname,
-          extract,
-          exclude,
-        );
-        const result = await checkMessage(messageArgs);
-        results.push(result);
-      } else {
-        warning("PR title not found in context");
-      }
-    }
-    if (validatePrBody) {
-      // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
-      const prBody = context.payload.pull_request?.["body"];
-      if (prBody) {
-        const messageArgs = createCheckMessageArgs(
-          prBody,
-          "default",
-          issueStatus,
-          repo,
-          "validate-pr-body",
-          githubToken,
-          hostname,
-          extract,
-          exclude,
-        );
-        const result = await checkMessage(messageArgs);
-        results.push(result);
-      } else {
-        warning("PR body not found in context");
-      }
-    }
-    if (validateCommits) {
-      // biome-ignore lint/complexity/useLiteralKeys: TypeScript requires bracket notation for index signatures
-      const prNumber = context.payload.pull_request?.["number"];
-      if (!prNumber) {
-        warning("Cannot validate commits: PR context not found");
-      } else {
-        try {
-          // Get commits using core function
-          const commitsOptions = {
-            repo: `${context.repo.owner}/${context.repo.repo}`,
-            prNumber,
-            ...(githubToken && { githubToken }),
-            ...(hostname && { hostname }),
-          };
-          const commits = await getPullRequestCommits(commitsOptions);
-          // Check each commit message
-          for (const commit of commits) {
-            const messageArgs = createCheckMessageArgs(
-              commit.message,
-              "commit",
-              issueStatus,
-              repo,
-              "validate-commits",
-              githubToken,
-              hostname,
-              extract,
-              exclude,
-            );
-            const result = await checkMessage(messageArgs);
+        if (validatePrTitle) {
+            // TypeScript requires bracket notation for index signatures
+            const prTitle = context.payload.pull_request?.["title"];
+            if (prTitle) {
+                const messageArgs = createCheckMessageArgs(prTitle, "default", issueStatus, repo, "validate-pr-title", githubToken, hostname, extract, exclude);
+                const result = await checkMessage(messageArgs);
+                results.push(result);
+            }
+            else {
+                warning("PR title not found in context");
+            }
+        }
+        if (validatePrBody) {
+            // TypeScript requires bracket notation for index signatures
+            const prBody = context.payload.pull_request?.["body"];
+            if (prBody) {
+                const messageArgs = createCheckMessageArgs(prBody, "default", issueStatus, repo, "validate-pr-body", githubToken, hostname, extract, exclude);
+                const result = await checkMessage(messageArgs);
+                results.push(result);
+            }
+            else {
+                warning("PR body not found in context");
+            }
+        }
+        if (validateCommits) {
+            // TypeScript requires bracket notation for index signatures
+            const prNumber = context.payload.pull_request?.["number"];
+            if (!prNumber) {
+                warning("Cannot validate commits: PR context not found");
+            }
+            else {
+                try {
+                    // Get commits using core function
+                    const commitsOptions = {
+                        repo: `${context.repo.owner}/${context.repo.repo}`,
+                        prNumber,
+                        ...(githubToken && { githubToken }),
+                        ...(hostname && { hostname }),
+                    };
+                    const commits = await getPullRequestCommits(commitsOptions);
+                    // Check each commit message
+                    for (const commit of commits) {
+                        const messageArgs = createCheckMessageArgs(commit.message, "commit", issueStatus, repo, "validate-commits", githubToken, hostname, extract, exclude);
+                        const result = await checkMessage(messageArgs);
+                        results.push(result);
+                    }
+                }
+                catch (error) {
+                    // Log error but continue processing
+                    core_error(`Failed to fetch commits: ${error instanceof Error ? error.message : String(error)}`);
+                }
+            }
+        }
+        // Custom mode validation
+        if (text) {
+            const messageOptions = {
+                text,
+                checkMode,
+                actionMode: "custom",
+                issueStatus,
+                repo,
+                ...(githubToken && { githubToken }),
+                ...(hostname && { hostname }),
+                ...(extract && { extract }),
+                ...(exclude && { exclude }),
+            };
+            // Validate the args
+            let validatedArgs;
+            try {
+                validatedArgs = valibot_dist_parse(CheckMessageArgsSchema, messageOptions);
+            }
+            catch (error) {
+                if (error instanceof ValiError) {
+                    throw new Error(`Invalid custom mode arguments: ${error.message}`);
+                }
+                throw error;
+            }
+            const result = await checkMessage(validatedArgs);
             results.push(result);
-          }
-        } catch (error) {
-          // Log error but continue processing
-          core_error(
-            `Failed to fetch commits: ${error instanceof Error ? error.message : String(error)}`,
-          );
         }
-      }
-    }
-    // Custom mode validation
-    if (text) {
-      const messageOptions = {
-        text,
-        checkMode,
-        actionMode: "custom",
-        issueStatus,
-        repo,
-        ...(githubToken && { githubToken }),
-        ...(hostname && { hostname }),
-        ...(extract && { extract }),
-        ...(exclude && { exclude }),
-      };
-      // Validate the args
-      let validatedArgs;
-      try {
-        validatedArgs = valibot_dist_parse(CheckMessageArgsSchema, messageOptions);
-      } catch (error) {
-        if (error instanceof ValiError) {
-          throw new Error(`Invalid custom mode arguments: ${error.message}`);
+        // Set outputs
+        const allSuccess = results.every((r) => r.success);
+        setOutput("success", allSuccess.toString());
+        setOutput("results", JSON.stringify(results));
+        // Log results
+        for (const result of results) {
+            const actionMode = result.input.actionMode || "custom";
+            const prefix = results.length > 1 ? `[${actionMode}] ` : "";
+            if (result.success) {
+                // Success cases - simply use the message from result-factory
+                info(`${prefix}${result.message}`);
+            }
+            else {
+                // Failure cases - simply use the message from result-factory
+                core_error(`${prefix}${result.message}`);
+                // Show details for failed validations
+                if (result.issues) {
+                    // Note: We don't show text preview in GitHub Actions since the input is visible in the workflow
+                    // Check mode (show if not default)
+                    if (result.input.checkMode !== "default") {
+                        info(`Check mode: ${result.input.checkMode}`);
+                    }
+                    // Extract pattern (show if custom)
+                    if (result.input.extract) {
+                        info(`Extract pattern: "${result.input.extract}"`);
+                    }
+                    // Exclude pattern (show if set)
+                    if (result.input.exclude) {
+                        info(`Exclude pattern: "${result.input.exclude}"`);
+                    }
+                    // Issue status filter
+                    info(`Issue status: ${result.input.issueStatus}`);
+                    // Repository
+                    info(`Repository: ${result.input.repo}`);
+                    // Issue details
+                    const details = [];
+                    if (result.issues.valid.length > 0) {
+                        details.push(`Valid issues: #${result.issues.valid.join(", #")}`);
+                    }
+                    if (result.issues.notFound.length > 0) {
+                        details.push(`Issues not found: #${result.issues.notFound.join(", #")}`);
+                    }
+                    if (result.issues.wrongState.length > 0) {
+                        const wrongStateMessages = result.issues.wrongState.map((issue) => {
+                            const expected = result.input.issueStatus === "all"
+                                ? ""
+                                : ` (expected: ${result.input.issueStatus})`;
+                            return `#${issue.number} is ${issue.actualState}${expected}`;
+                        });
+                        details.push(`Wrong state: ${wrongStateMessages.join(", ")}`);
+                    }
+                    if (details.length > 0) {
+                        info(`Details: ${details.join(", ")}`);
+                    }
+                }
+            }
         }
-        throw error;
-      }
-      const result = await checkMessage(validatedArgs);
-      results.push(result);
-    }
-    // Set outputs
-    const allSuccess = results.every((r) => r.success);
-    setOutput("success", allSuccess.toString());
-    setOutput("results", JSON.stringify(results));
-    // Log results
-    for (const result of results) {
-      const actionMode = result.input.actionMode || "custom";
-      const prefix = results.length > 1 ? `[${actionMode}] ` : "";
-      if (result.success) {
-        // Success cases - simply use the message from result-factory
-        info(`${prefix}${result.message}`);
-      } else {
-        // Failure cases - simply use the message from result-factory
-        core_error(`${prefix}${result.message}`);
-        // Show details for failed validations
-        if (result.issues) {
-          // Note: We don't show text preview in GitHub Actions since the input is visible in the workflow
-          // Check mode (show if not default)
-          if (result.input.checkMode !== "default") {
-            info(`Check mode: ${result.input.checkMode}`);
-          }
-          // Extract pattern (show if custom)
-          if (result.input.extract) {
-            info(`Extract pattern: "${result.input.extract}"`);
-          }
-          // Exclude pattern (show if set)
-          if (result.input.exclude) {
-            info(`Exclude pattern: "${result.input.exclude}"`);
-          }
-          // Issue status filter
-          info(`Issue status: ${result.input.issueStatus}`);
-          // Repository
-          info(`Repository: ${result.input.repo}`);
-          // Issue details
-          const details = [];
-          if (result.issues.valid.length > 0) {
-            details.push(`Valid issues: #${result.issues.valid.join(", #")}`);
-          }
-          if (result.issues.notFound.length > 0) {
-            details.push(
-              `Issues not found: #${result.issues.notFound.join(", #")}`,
-            );
-          }
-          if (result.issues.wrongState.length > 0) {
-            const wrongStateMessages = result.issues.wrongState.map((issue) => {
-              const expected =
-                result.input.issueStatus === "all"
-                  ? ""
-                  : ` (expected: ${result.input.issueStatus})`;
-              return `#${issue.number} is ${issue.actualState}${expected}`;
-            });
-            details.push(`Wrong state: ${wrongStateMessages.join(", ")}`);
-          }
-          if (details.length > 0) {
-            info(`Details: ${details.join(", ")}`);
-          }
+        // Fail if any validation failed
+        if (!allSuccess) {
+            const failureCount = results.filter((r) => !r.success).length;
+            const totalCount = results.length;
+            setFailed(`${failureCount} of ${totalCount} validation${totalCount > 1 ? "s" : ""} failed`);
         }
-      }
     }
-    // Fail if any validation failed
-    if (!allSuccess) {
-      const failureCount = results.filter((r) => !r.success).length;
-      const totalCount = results.length;
-      setFailed(
-        `${failureCount} of ${totalCount} validation${totalCount > 1 ? "s" : ""} failed`,
-      );
+    catch (error) {
+        setFailed(error instanceof Error ? error.message : String(error));
     }
-  } catch (error) {
-    setFailed(error instanceof Error ? error.message : String(error));
-  }
 }
 run();
 //# sourceMappingURL=index.js.map
-
