@@ -57,9 +57,6 @@
     "fix": "biome check --write --unsafe .",
     "check": "biome check .",
     "📚": "========== Documentation ==========",
-    "docs:deps-graph:detail": "tsg --tsconfig ../../tsconfig.typescript-graph.json --LR --abstraction packages/cli --abstraction packages/action --md ../../docs/reports/dependencies/core-detail.md",
-    "docs:deps-graph:architecture": "tsg --tsconfig ../../tsconfig.typescript-graph.json --LR --abstraction packages/cli --abstraction packages/action --abstraction src/domain --abstraction src/application --abstraction src/infrastructure --md ../../docs/reports/dependencies/core-architecture.md",
-    "docs:deps-graph": "bun run docs:deps-graph:detail && bun run docs:deps-graph:architecture",
     "📦": "========== Publishing ==========",
     "npm-publish:dry-run": "bun publish --dry-run",
     "npm-publish": "bun publish --access public",
@@ -80,7 +77,6 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
     "@types/micromatch": "^4.0.10",
-    "@ysk8hori/typescript-graph": "^0.26.5",
     "typescript": "^6.0.3"
   }
 }

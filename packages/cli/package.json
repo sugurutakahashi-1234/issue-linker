@@ -63,7 +63,6 @@
     "fix": "biome check --write --unsafe .",
     "check": "biome check .",
     "📚": "========== Documentation ==========",
-    "docs:deps-graph": "tsg --tsconfig ../../tsconfig.typescript-graph.json --LR --abstraction packages/action --abstraction packages/core --md ../../docs/reports/dependencies/cli.md",
     "📦": "========== Publishing ==========",
     "npm-publish:dry-run": "bun publish --dry-run",
     "npm-publish": "bun publish --access public",
@@ -78,7 +77,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
-    "@ysk8hori/typescript-graph": "^0.26.5",
     "typescript": "^6.0.3"
   }
 }

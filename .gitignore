@@ -57,9 +57,6 @@ packages/**/dist/
 *.swp
 *.swo
 
-# tsuml2 output
-out.svg
-
 # cursor rules
 .cursor/
 
