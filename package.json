@@ -36,7 +36,6 @@
     "knip:fix": "knip -c knip.config.ts --fix",
     "✅": "========== Validation & Release ==========",
     "validate:codecov": "cat codecov.yml | curl --data-binary @- https://codecov.io/validate",
-    "validate:renovate": "$(which npx) --yes --package renovate -- renovate-config-validator renovate.json5 --strict",
     "validate:branch": "git-branch-lint",
     "release-please:dry-run": "bunx release-please release-pr --token=$(gh auth token) --repo-url=$(gh repo view --json nameWithOwner --jq '.nameWithOwner') --target-branch=$(git branch --show-current) --debug --dry-run",
     "npm-publish:dry-run": "bun run --filter='*' npm-publish:dry-run",
@@ -52,18 +51,18 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.2.0",
-    "@commitlint/cli": "^19.8.1",
-    "@commitlint/config-conventional": "^19.8.1",
-    "@commitlint/types": "^19.8.1",
-    "@elsikora/git-branch-lint": "^1.1.2",
-    "@types/bun": "^1.2.20",
+    "@biomejs/biome": "^2.6.8",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@commitlint/types": "^21.2.3",
+    "@elsikora/git-branch-lint": "^1.2.2",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.6",
-    "@ysk8hori/typescript-graph": "^0.26.4",
-    "concurrently": "^9.2.0",
+    "@ysk8hori/typescript-graph": "^0.26.5",
+    "concurrently": "^10.0.7",
     "husky": "^9.1.7",
-    "knip": "^5.62.0",
-    "readme-i18n-sentinel": "^1.1.0",
-    "typescript": "^5.9.2"
+    "knip": "^6.47.0",
+    "readme-i18n-sentinel": "^2.0.0",
+    "typescript": "^6.0.3"
   }
 }
