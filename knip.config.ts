@@ -6,7 +6,7 @@ const config: KnipConfig = {
   ignoreBinaries: ["node-size", "act"], // node-size: used in npm scripts, act: used for local testing
   ignoreExportsUsedInFile: false,
   ignore: [
-    ".elsikora/git-branch-lint.config.ts", // git-branch-lint configuration file
+    ".elsikora/git-branch-lint.config.mjs", // git-branch-lint configuration file
     "packages/action/dist/**", // bundled GitHub Action output (knip 6 started to scan it)
   ],
 

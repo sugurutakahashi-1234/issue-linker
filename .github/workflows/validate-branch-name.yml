@@ -34,12 +34,12 @@ jobs:
           echo "📌 GitHub ref name: ${{ github.ref_name }}"
           
       - name: Validate branch name
-        # Configuration file: .elsikora/git-branch-lint.config.ts
+        # Configuration file: .elsikora/git-branch-lint.config.mjs
         run: |
           bun run validate:branch || {
             echo "❌ Branch name validation failed!"
             echo "🔍 Current branch: $(git rev-parse --abbrev-ref HEAD)"
-            echo "📝 Please check the configuration at: .elsikora/git-branch-lint.config.ts"
+            echo "📝 Please check the configuration at: .elsikora/git-branch-lint.config.mjs"
             echo "📚 See allowed branch patterns in the config file."
             exit 1
           }

@@ -1,4 +1,4 @@
 echo "🐶 Husky: Running post-checkout checks..."
 
 # Validate branch name
-bun run validate:branch || (echo "❌ Branch validation failed! Check: .elsikora/git-branch-lint.config.ts" && exit 1)
+bun run validate:branch || (echo "❌ Branch validation failed! Check: .elsikora/git-branch-lint.config.mjs" && exit 1)
