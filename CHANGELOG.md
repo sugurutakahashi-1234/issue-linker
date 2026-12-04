@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.1](https://github.com/sugurutakahashi-1234/issue-linker/compare/v2.0.0...v2.0.1) (2026-12-04)
+
+
+### 📦 Build System
+
+* **deps:** npm の依存を 4 件上げる（oxfmt 0.80 を含む） ([#76](https://github.com/sugurutakahashi-1234/issue-linker/issues/76)) ([6821030](https://github.com/sugurutakahashi-1234/issue-linker/commit/6821030c25eabb8e854ee4522bda22ae8acdaa17))
+* 検査と整形を Biome から oxlint と oxfmt に替える ([#75](https://github.com/sugurutakahashi-1234/issue-linker/issues/75)) ([826139e](https://github.com/sugurutakahashi-1234/issue-linker/commit/826139e980f318b393618b711fc8f4b2f0fac5f6))
+
+
+### 🔧 Maintenance
+
+* update bun.lock after v2.0.0 release ([0750b7e](https://github.com/sugurutakahashi-1234/issue-linker/commit/0750b7e00cd71fc2494555e3ef95b4a5a63782f9))
+* 依存を上げ、Renovate と依存図の生成をやめる ([#74](https://github.com/sugurutakahashi-1234/issue-linker/issues/74)) ([c8c7a5d](https://github.com/sugurutakahashi-1234/issue-linker/commit/c8c7a5de86c77188de12e9653fdb7ad020868218))
+
 ## [2.0.0](https://github.com/sugurutakahashi-1234/issue-linker/compare/v1.5.2...v2.0.0) (2026-11-19)
 
 
