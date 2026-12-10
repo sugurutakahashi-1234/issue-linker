@@ -1,5 +1,8 @@
 # issue-linker
 
+> [!WARNING]
+> **This repository is no longer maintained and has been archived.** Existing published releases remain available as-is, and no further updates, bug fixes, or pull requests are planned.
+
 [![npm version](https://img.shields.io/npm/v/issue-linker.svg)](https://www.npmjs.com/package/issue-linker)
 [![npm downloads](https://img.shields.io/npm/dm/issue-linker.svg)](https://www.npmjs.com/package/issue-linker)
 [![install size](https://packagephobia.com/badge?p=issue-linker)](https://packagephobia.com/result?p=issue-linker)
